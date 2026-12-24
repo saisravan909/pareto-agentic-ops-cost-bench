@@ -26,3 +26,20 @@ flowchart TB
     C2 --> D
     C3 --> D
     D --> E[Verified Outcome and JSONL Decision Receipt<br/>Correctness, p95 latency, tokens, cost, recovery]
+```
+## Decision Flow (Pareto-Regret Routing)
+
+```mermaid
+flowchart LR
+    S[Incoming Task] --> Q1{Known policy<br/>and clear evidence?}
+    Q1 -->|Yes| P1[Run Path A:<br/>Deterministic Script]
+    Q1 -->|No| Q2{High complexity<br/>or ambiguity?}
+    Q2 -->|No| P2[Run Path B:<br/>Single AI Agent]
+    Q2 -->|Yes| Q3{Budget available<br/>and load under cap?}
+    Q3 -->|Yes| P3[Run Path C:<br/>Multi-Agent Team]
+    Q3 -->|No| P2
+    P1 --> V[Independent Validator<br/>and Oracle Check]
+    P2 --> V
+    P3 --> V
+    V --> R[Emit Receipt<br/>and Update Metrics]
+```
