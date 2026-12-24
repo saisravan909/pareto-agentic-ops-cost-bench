@@ -26,7 +26,7 @@ flowchart TB
     C2 --> D
     C3 --> D
     D --> E[Verified Outcome & JSONL Decision Receipt<br/>Correctness, p95 latency, tokens, cost, recovery]
-
+```mermaid    
 flowchart LR
     S[Incoming Task] --> Q1{Known policy<br/>and clear evidence?}
     Q1 -->|Yes| P1[Run Path A:<br/>Deterministic Script]
