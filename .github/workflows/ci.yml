@@ -1,0 +1,21 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate synthetic task fixture
+        run: python -m json.tool data/tasks_seed_42.json > /dev/null
+      - name: Install test dependencies
+        run: pip install pytest -q
+      - name: Run unit tests
+        run: pytest -q
