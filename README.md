@@ -8,7 +8,7 @@
 
 Reproducible synthetic benchmark and Pareto-regret orchestration framework for evaluating cost, latency, reliability, and security trade-offs in cloud infrastructure agentic workflows.
 
-## Plain-Language Overview
+## Overview
 
 Imagine a hospital triage desk. You do not send a patient with a simple paper cut straight to a team of five surgeons—a nurse handles it in minutes at minimal cost. You only call in a specialist team when the symptoms are complex, ambiguous, or high risk.
 
