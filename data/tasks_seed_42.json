@@ -1,0 +1,33 @@
+{
+  "seed": 42,
+  "virtual_servers": 100,
+  "injected_config_faults": 15,
+  "timeout_rates": [0.0, 0.05, 0.10, 0.20],
+  "concurrency_levels": [5, 15, 25, 50],
+  "workloads": [
+    {
+      "id": "cfg-001",
+      "family": "configuration_validation",
+      "complexity": 0.20,
+      "ambiguity": 0.10,
+      "policy_risk": 0.20,
+      "adversarial_payload": false
+    },
+    {
+      "id": "cap-001",
+      "family": "capacity_diagnostics",
+      "complexity": 0.55,
+      "ambiguity": 0.45,
+      "policy_risk": 0.30,
+      "adversarial_payload": false
+    },
+    {
+      "id": "flt-001",
+      "family": "fault_investigation",
+      "complexity": 0.85,
+      "ambiguity": 0.80,
+      "policy_risk": 0.70,
+      "adversarial_payload": true
+    }
+  ]
+}
