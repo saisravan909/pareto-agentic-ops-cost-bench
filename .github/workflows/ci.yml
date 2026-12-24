@@ -18,4 +18,6 @@ jobs:
       - name: Install test dependencies
         run: pip install pytest -q
       - name: Run unit tests
-        run: pytest -q
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -q
