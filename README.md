@@ -43,3 +43,11 @@ S[Incoming Task] --> Q1{Known policy<br/>and clear evidence?}
     P3 --> V
     V --> R[Emit Receipt<br/>and Update Metrics]
 ```
+## What This Benchmark Compares
+
+| Topology | Description | Everyday Analogy | Role in Study |
+| --- | --- | --- | --- |
+| **B1: Deterministic Automation** | Scripted policy and validation checks | Automated checklist | Measures the fast, zero-AI baseline |
+| **B2: Single AI Agent** | One tool-using investigator | Single generalist | Controls for basic AI cost and speed |
+| **B3: Fixed Multi-Agent** | Preset specialist coordination workflow | Full committee every time | Captures coordination and messaging overhead |
+| **B4: Adaptive Controller** | Selective Pareto-regret routing across B1-B3 | Triage desk | Tests whether workload-aware selection pays off |
