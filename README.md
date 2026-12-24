@@ -10,7 +10,7 @@ Reproducible synthetic benchmark and Pareto-regret orchestration framework for e
 
 ## Overview
 
-Imagine a hospital triage desk. You do not send a patient with a simple paper cut straight to a team of five surgeons—a nurse handles it in minutes at minimal cost. You only call in a specialist team when the symptoms are complex, ambiguous, or high risk.
+Imagine a hospital triage desk. You do not send a patient with a simple paper cut straight to a team of five surgeons; a nurse handles it in minutes at minimal cost. You call in a specialist team only when symptoms are complex, ambiguous, or high risk.
 
 Automated cloud operations work the same way. Always running a team of AI agents for routine checks wastes budget, slows down responses, and creates more ways for things to go wrong. This benchmark tests an **adaptive router** that picks the simplest, safest path for each task and only calls in extra AI agents when the expected improvement in verified accuracy justifies the added time and cost.
 
