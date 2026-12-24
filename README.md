@@ -31,7 +31,7 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-    S[Incoming Task] --> Q1{Known policy<br/>and clear evidence?}
+S[Incoming Task] --> Q1{Known policy<br/>and clear evidence?}
     Q1 -->|Yes| P1[Run Path A:<br/>Deterministic Script]
     Q1 -->|No| Q2{High complexity<br/>or ambiguity?}
     Q2 -->|No| P2[Run Path B:<br/>Single AI Agent]
