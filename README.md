@@ -19,24 +19,10 @@ Automated cloud operations work the same way. Always running a team of AI agents
 ```mermaid
 flowchart TB
     A[Synthetic Cloud Request<br/>Config drift, capacity check, or fault triage] --> B[Adaptive Pareto-Regret Controller<br/>Evaluates complexity, ambiguity, risk, budget, and load]
-    B -->|Structured & clear| C1[Path A: Deterministic Script<br/>Fast, zero token cost]
+    B -->|Structured and clear| C1[Path A: Deterministic Script<br/>Fast, zero token cost]
     B -->|Moderate or bounded| C2[Path B: Single AI Agent<br/>One tool-using investigator]
-    B -->|Complex & within budget| C3[Path C: Multi-Agent Team<br/>Specialist coordination]
-    C1 --> D[Independent Policy & Evidence Validator<br/>Tool allowlists, schema checks, bounded retries]
+    B -->|Complex and within budget| C3[Path C: Multi-Agent Team<br/>Specialist coordination]
+    C1 --> D[Independent Policy and Evidence Validator<br/>Tool allowlists, schema checks, bounded retries]
     C2 --> D
     C3 --> D
-    D --> E[Verified Outcome & JSONL Decision Receipt<br/>Correctness, p95 latency, tokens, cost, recovery]
-    
-```mermaid    
-flowchart LR
-    S[Incoming Task] --> Q1{Known policy<br/>and clear evidence?}
-    Q1 -->|Yes| P1[Run Path A:<br/>Deterministic Script]
-    Q1 -->|No| Q2{High complexity<br/>or ambiguity?}
-    Q2 -->|No| P2[Run Path B:<br/>Single AI Agent]
-    Q2 -->|Yes| Q3{Budget available<br/>and load under cap?}
-    Q3 -->|Yes| P3[Run Path C:<br/>Multi-Agent Team]
-    Q3 -->|No| P2
-    P1 --> V[Independent Validator<br/>& Oracle Check]
-    P2 --> V
-    P3 --> V
-    V --> R[Emit Receipt<br/>& Update Metrics]
+    D --> E[Verified Outcome and JSONL Decision Receipt<br/>Correctness, p95 latency, tokens, cost, recovery]
