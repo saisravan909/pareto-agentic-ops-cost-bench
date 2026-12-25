@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   validate:
@@ -21,3 +22,53 @@ jobs:
         env:
           PYTHONPATH: .
         run: python -m pytest -q
+
+  generate-artifacts:
+    if: github.event_name == 'workflow_dispatch'
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run synthetic harness and generate LaTeX table
+        env:
+          PYTHONPATH: .
+        run: |
+          python -c "from pathlib import Path; from src.harness import run_benchmark; run_benchmark(Path('data/tasks_seed_42.json'))"
+          python -m src.plot_results
+      - name: Hygiene audit on paper and results
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          forbidden = [
+              r"\binternal\s+revenue\s+service\b",
+              r"\bIRS\b",
+              r"/Users/",
+              r"/home/runner/",
+              r"[A-Za-z]:\\",
+          ]
+          targets = list(Path("paper").rglob("*")) + list(Path("data/results").rglob("*"))
+          hits = []
+          for p in targets:
+              if not p.is_file() or p.suffix in {".pdf", ".jsonl"}:
+                  continue
+              text = p.read_text(encoding="utf-8", errors="ignore")
+              for pat in forbidden:
+                  if re.search(pat, text):
+                      hits.append((str(p), pat))
+          if hits:
+              raise SystemExit(f"Hygiene check failed: {hits}")
+          print("Hygiene check passed.")
+          PY
+      - name: Upload aggregated CSV and LaTeX table
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-artifacts
+          path: |
+            data/results/summary_metrics.csv
+            paper/generated_summary_table.tex
+          if-no-files-found: error
